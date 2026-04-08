@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0f0f13">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>CarShop — Vendedores</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="assets/img/icon-192.png">
+</head>
+
+<body>
+
+    <!-- Connectivity Banner -->
+    <div id="offline-banner" class="connectivity-banner hidden">
+        <span class="connectivity-icon">⚡</span>
+        <span>Sin conexión — Modo offline</span>
+    </div>
+
+    <div id="splash-screen">
+        <div class="splash-glow"></div>
+        <img src="assets/img/logo.png" alt="Logo de la Concesionaria">
+        <h1>CarShop</h1>
+        <p class="splash-sub">Panel de Vendedores</p>
+        <div class="splash-loader"><div></div><div></div><div></div></div>
+    </div>
+
+    <div id="app" class="hidden">
+        <div id="login-screen">
+            <div class="login-card">
+                <div class="login-logo">
+                    <img src="assets/img/logo.png" alt="Logo">
+                </div>
+                <h1>Acceso Vendedores</h1>
+                <p class="login-subtitle">Ingresá con tus credenciales</p>
+                <form id="login-form">
+                    <div class="input-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" placeholder="tu@email.com" required autocomplete="email">
+                    </div>
+                    <div class="input-group">
+                        <label for="password">Contraseña</label>
+                        <input type="password" id="password" placeholder="••••••••" required autocomplete="current-password">
+                    </div>
+                    <button type="submit" class="btn-primary">
+                        <span>Ingresar</span>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div id="main-app" class="hidden">
+            <header id="main-header">
+                <div class="header-row">
+                    <h2 class="brand-title">CarShop</h2>
+                    <div class="header-right">
+                        <div id="dolar-pill" class="dolar-pill hidden">
+                            <span class="dolar-label">USD</span>
+                            <span id="dolar-value">—</span>
+                        </div>
+                        <button id="btn-cotizador-externo" type="button" class="header-btn" title="Cotizador">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="18" rx="3"/><path d="M2 9h20M8 3v18"/></svg>
+                        </button>
+                        <button id="btn-logout" type="button" class="header-btn" title="Cerrar sesión">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+                        </button>
+                    </div>
+                </div>
+                <h3>Vehículos en Stock</h3>
+                <div class="search-wrapper">
+                    <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                    <input type="search" id="search-bar" placeholder="Buscar marca, modelo, patente…">
+                </div>
+            </header>
+            <main id="vehicle-list"></main>
+        </div>
+
+        <div id="detail-view" class="hidden">
+            <header id="detail-header">
+                <button id="back-button" aria-label="Volver">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                </button>
+                <h2 id="detail-vehicle-title"></h2>
+            </header>
+            <main id="detail-content">
+                <div class="tab-nav">
+                    <button class="tab-button active" data-tab="detalles">Detalles</button>
+                    <button class="tab-button" data-tab="anotaciones">Notas</button>
+                    <button class="tab-button" data-tab="cotizador">Cotización</button>
+                    <div class="tab-indicator"></div>
+                </div>
+                <div class="tab-content">
+                    <div id="detalles" class="tab-pane active"></div>
+
+                    <div id="anotaciones" class="tab-pane">
+                        <h4>Agregar Anotación</h4>
+                        <form id="anotaciones-form">
+                            <textarea id="anotacion-texto"
+                                placeholder="Escribe un comentario sobre el interés del cliente, una oferta, etc."
+                                required></textarea>
+                            <button type="submit" class="btn-primary btn-sm">Guardar Anotación</button>
+                        </form>
+                        <hr>
+                        <h4>Historial de Anotaciones</h4>
+                        <div id="anotaciones-list"></div>
+                    </div>
+
+                    <div id="cotizador" class="tab-pane">
+                        <h4>Cotizar para cliente</h4>
+                        <form id="cotizador-form" onsubmit="return false;">
+                            <div class="q-grid">
+                                <div class="q-group">
+                                    <label>Precio (ARS)</label>
+                                    <input id="q_precio_ars" type="number" step="0.01" readonly>
+                                </div>
+                                <div class="q-group">
+                                    <label>Precio (USD)</label>
+                                    <input id="q_precio_usd" type="number" step="0.01" readonly>
+                                </div>
+
+                                <div class="q-group">
+                                    <label>Cliente</label>
+                                    <input id="q_cliente" type="text" placeholder="Nombre y apellido del cliente"
+                                        required>
+                                </div>
+                                <div class="q-group">
+                                    <label>Fecha de inicio del pago</label>
+                                    <input id="q_fecha_inicio" type="date" required>
+                                </div>
+
+                                <div class="q-group">
+                                    <label>Anticipo (ARS)</label>
+                                    <input id="q_anticipo_ars" type="number" step="0.01" value="0">
+                                </div>
+                                <div class="q-group">
+                                    <label>Anticipo (USD)</label>
+                                    <input id="q_anticipo_usd" type="number" step="0.01">
+                                </div>
+
+                                <div class="q-group">
+                                    <label>Descuento (ARS)</label>
+                                    <input id="q_descuento_ars" type="number" step="0.01" value="0">
+                                </div>
+                                <div class="q-group">
+                                    <label>Descuento (USD)</label>
+                                    <input id="q_descuento_usd" type="number" step="0.01">
+                                </div>
+
+                                <div class="q-group">
+                                    <label>Cantidad de cuotas</label>
+                                    <input id="q_cuotas" type="number" min="1" step="1" value="12" required>
+                                </div>
+                                <div class="q-group">
+                                    <label>TNA anual (%)</label>
+                                    <input id="q_tna" type="number" step="0.01" placeholder="Ej: 60">
+                                    <small class="q-hint">Se precarga desde configuración si está disponible.</small>
+                                </div>
+                            </div>
+
+                            <div class="q-summary">
+                                <div class="q-item">
+                                    <span>Saldo a financiar</span>
+                                    <strong id="q_saldo_ars">$ 0,00</strong>
+                                    <div class="price-usd" id="q_saldo_usd">U$S 0,00</div>
+                                </div>
+                                <div class="q-item">
+                                    <span>Cuota estimada</span>
+                                    <strong id="q_cuota_ars">$ 0,00</strong>
+                                    <div class="price-usd" id="q_cuota_usd">U$S 0,00</div>
+                                </div>
+                                <div class="q-item">
+                                    <span>Total a pagar</span>
+                                    <strong id="q_total_ars">$ 0,00</strong>
+                                    <div class="price-usd" id="q_total_usd">U$S 0,00</div>
+                                </div>
+                            </div>
+
+                            <div class="q-actions">
+                                <button id="q_generar" type="button" class="btn-primary btn-sm">Generar</button>
+                                <button id="q_guardar" type="button" class="btn-primary btn-sm">Guardar</button>
+                                <button id="q_compartir" type="button" class="btn-outline btn-sm">Compartir</button>
+                            </div>
+
+                            <details class="q-schedule">
+                                <summary>Ver cronograma de vencimientos</summary>
+                                <ol id="q_cronograma"></ol>
+                            </details>
+                        </form>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+    </div>
+    <script src="assets/js/app.js"></script>
+</body>
+
+</html>

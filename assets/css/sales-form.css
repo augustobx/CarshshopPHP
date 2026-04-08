@@ -1,0 +1,801 @@
+/* ===================================
+   ESTILOS PARA FORMULARIO DE VENTAS
+   =================================== */
+
+/* ====== OLD STYLES (keep for compatibility) ====== */
+.result-item,
+.vehicle-search-result,
+.client-search-result {
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 16px;
+  margin: 8px 0;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  background: #ffffff;
+  position: relative;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+/* ========================
+   VEHICLE PROFESSIONAL CARDS
+   ======================== */
+
+.vehicle-search-result {
+  border: 2px solid #e8e8e8;
+  padding: 0;
+  margin: 10px 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+.vehicle-search-result:hover {
+  border-color: #4CAF50;
+  box-shadow: 0 8px 24px rgba(76, 175, 80, 0.2);
+  transform: translateY(-3px);
+}
+
+.vehicle-card-header {
+  background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+  padding: 16px;
+  border-bottom: 1px solid #e8e8e8;
+}
+
+.vehicle-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.vehicle-title i {
+  color: #4CAF50;
+  font-size: 20px;
+}
+
+.vehicle-title h4 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.vehicle-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.vehicle-year {
+  background: #f0f0f0;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #555;
+}
+
+.vehicle-plate {
+  display: inline-block;
+  background: #2c3e50;
+  color: white;
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: 'Courier New', monospace;
+  letter-spacing: 1px;
+}
+
+.estado-badge {
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.estado-badge.disponible {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.estado-badge.vendido {
+  background: #ffebee;
+  color: #c62828;
+}
+
+.estado-badge.consignado {
+  background: #fff3e0;
+  color: #ef6c00;
+}
+
+.vehicle-card-body {
+  padding: 16px;
+}
+
+.cost-breakdown-detailed {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cost-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0;
+  font-size: 14px;
+}
+
+.cost-row.secondary {
+  color: #666;
+  font-size: 13px;
+}
+
+.cost-row.total {
+  border-top: 2px solid #4CAF50;
+  padding-top: 10px;
+  margin-top: 4px;
+  font-size: 16px;
+}
+
+.cost-row.usd-ref {
+  font-size: 13px;
+  color: #888;
+  padding-top: 2px;
+}
+
+.cost-label {
+  font-weight: 500;
+}
+
+.cost-value {
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+/* ========================
+   CLIENT PROFESSIONAL CARDS
+   ======================== */
+
+.client-search-result {
+  border: 2px solid #e8e8e8;
+  padding: 16px;
+  margin: 10px 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.client-search-result:hover {
+  border-color: #2196F3;
+  box-shadow: 0 8px 24px rgba(33, 150, 243, 0.2);
+  transform: translateY(-3px);
+}
+
+.client-card-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.client-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.client-icon i {
+  color: white;
+  font-size: 20px;
+}
+
+.client-info-main {
+  flex: 1;
+}
+
+.client-info-main h4 {
+  margin: 0 0 8px 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.client-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.client-meta span {
+  font-size: 13px;
+  color: #666;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.client-meta i {
+  color: #2196F3;
+  font-size: 12px;
+  width: 14px;
+}
+
+/* ========================
+   SUMMARY SECTIONS
+   ======================== */
+
+.selected-vehicle,
+.selected-client {
+  background: linear-gradient(135deg, #f1f8f4 0%, #ffffff 100%);
+  border: 2px solid #4CAF50;
+  border-radius: 12px;
+  padding: 0;
+  margin: 16px 0;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(76, 175, 80, 0.15);
+}
+
+.selected-client {
+  background: linear-gradient(135deg, #e3f2fd 0%, #ffffff 100%);
+  border-color: #2196F3;
+  box-shadow: 0 4px 12px rgba(33, 150, 243, 0.15);
+}
+
+.summary-header {
+  background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+  padding: 14px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.selected-client .summary-header {
+  background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+}
+
+.summary-header h4 {
+  margin: 0;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.summary-header i {
+  font-size: 18px;
+}
+
+.selected-badge {
+  background: rgba(255, 255, 255, 0.25);
+  color: white;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.summary-content {
+  padding: 18px;
+}
+
+.vehicle-name,
+.client-name {
+  margin: 0 0 8px 0;
+  font-size: 16px;
+  color: #2c3e50;
+}
+
+.vehicle-details,
+.client-details {
+  margin: 0 0 14px 0;
+  font-size: 14px;
+  color: #666;
+}
+
+.cost-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: white;
+  padding: 14px;
+  border-radius: 8px;
+  border: 1px solid #e8e8e8;
+  margin-top: 12px;
+}
+
+.cost-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 0;
+  font-size: 14px;
+}
+
+.cost-item.secondary {
+  color: #666;
+  font-size: 13px;
+}
+
+.cost-item.total {
+  border-top: 2px solid #4CAF50;
+  padding-top: 10px;
+  margin-top: 6px;
+  font-size: 15px;
+}
+
+.cost-item.usd {
+  font-size: 13px;
+  color: #888;
+}
+
+.cost-item span:first-child {
+  font-weight: 500;
+}
+
+.cost-item strong {
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+/* ========================
+   SEARCH CONTAINER & RESULTS
+   ======================== */
+
+.search-results {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  margin-top: 4px;
+  max-height: 500px;
+  overflow-y: auto;
+  z-index: 1000;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  padding: 8px;
+}
+
+.search-results::-webkit-scrollbar {
+  width: 8px;
+}
+
+.search-results::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.search-results::-webkit-scrollbar-thumb {
+  background: #4CAF50;
+  border-radius: 10px;
+}
+
+.search-results::-webkit-scrollbar-thumb:hover {
+  background: #45a049;
+}
+
+/* ========================
+   LOADING STATES
+   ======================== */
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.search-loading {
+  text-align: center;
+  padding: 24px;
+  color: #666;
+  animation: pulse 1.5s ease-in-out infinite;
+  font-size: 15px;
+}
+
+.search-empty {
+  text-align: center;
+  padding: 40px 20px;
+  color: #999;
+}
+
+.search-empty i {
+  font-size: 48px;
+  color: #ddd;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.selected-vehicle,
+.selected-client {
+  background: linear-gradient(135deg, #f1f8f4 0%, #ffffff 100%);
+  border: 2px solid #4CAF50;
+  border-radius: 12px;
+  padding: 0;
+  margin: 16px 0;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(76, 175, 80, 0.15);
+}
+
+.selected-client {
+  background: linear-gradient(135deg, #e3f2fd 0%, #ffffff 100%);
+  border-color: #2196F3;
+  box-shadow: 0 4px 12px rgba(33, 150, 243, 0.15);
+}
+
+.summary-header {
+  background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+  padding: 14px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.selected-client .summary-header {
+  background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+}
+
+.summary-header h4 {
+  margin: 0;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.summary-header i {
+  font-size: 18px;
+}
+
+.selected-badge {
+  background: rgba(255, 255, 255, 0.25);
+  color: white;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.summary-content {
+  padding: 18px;
+}
+
+.vehicle-name,
+.client-name {
+  margin: 0 0 8px 0;
+  font-size: 16px;
+  color: #2c3e50;
+}
+
+.vehicle-details,
+.client-details {
+  margin: 0 0 14px 0;
+  font-size: 14px;
+  color: #666;
+}
+
+.cost-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: white;
+  padding: 14px;
+  border-radius: 8px;
+  border: 1px solid #e8e8e8;
+  margin-top: 12px;
+}
+
+.cost-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 0;
+  font-size: 14px;
+}
+
+.cost-item.secondary {
+  color: #666;
+  font-size: 13px;
+}
+
+.cost-item.total {
+  border-top: 2px solid #4CAF50;
+  padding-top: 10px;
+  margin-top: 6px;
+  font-size: 15px;
+}
+
+.cost-item.usd {
+  font-size: 13px;
+  color: #888;
+}
+
+.cost-item span:first-child {
+  font-weight: 500;
+}
+
+.cost-item strong {
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+/* ========================
+   SEARCH CONTAINER & RESULTS
+   ======================== */
+
+.search-results {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  margin-top: 4px;
+  max-height: 500px;
+  overflow-y: auto;
+  z-index: 1000;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  padding: 8px;
+}
+
+.search-results::-webkit-scrollbar {
+  width: 8px;
+}
+
+.search-results::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.search-results::-webkit-scrollbar-thumb {
+  background: #4CAF50;
+  border-radius: 10px;
+}
+
+.search-results::-webkit-scrollbar-thumb:hover {
+  background: #45a049;
+}
+
+/* ========================
+   LOADING STATES
+   ======================== */
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.search-loading {
+  text-align: center;
+  padding: 24px;
+  color: #666;
+  animation: pulse 1.5s ease-in-out infinite;
+  font-size: 15px;
+}
+
+.search-empty {
+  text-align: center;
+  padding: 40px 20px;
+  color: #999;
+}
+
+.search-empty i {
+  font-size: 48px;
+  color: #ddd;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.search-empty p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.search-error {
+  text-align: center;
+  padding: 24px;
+  color: #d32f2f;
+  background: #ffebee;
+  border-radius: 8px;
+  margin: 8px;
+  font-size: 14px;
+}
+
+/* ========================
+   MARGIN INDICATOR (Real-Time)
+   ======================== */
+
+.margin-indicator-box {
+  border-radius: 12px;
+  padding: 0;
+  margin: 20px 0;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Estados del margen */
+.margin-indicator-box.good {
+  background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+  border: 2px solid #4CAF50;
+}
+
+.margin-indicator-box.ok {
+  background: linear-gradient(135deg, #fff9c4 0%, #fff59d 100%);
+  border: 2px solid #FFA726;
+}
+
+.margin-indicator-box.warning {
+  background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+  border: 2px solid #FF9800;
+}
+
+.margin-indicator-box.loss {
+  background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%);
+  border: 2px solid #f44336;
+}
+
+.margin-header {
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.margin-indicator-box.good .margin-header {
+  background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+  color: white;
+}
+
+.margin-indicator-box.ok .margin-header {
+  background: linear-gradient(135deg, #FFA726 0%, #FB8C00 100%);
+  color: white;
+}
+
+.margin-indicator-box.warning .margin-header {
+  background: linear-gradient(135deg, #FF9800 0%, #F57C00 100%);
+  color: white;
+}
+
+.margin-indicator-box.loss .margin-header {
+  background: linear-gradient(135deg, #f44336 0%, #e53935 100%);
+  color: white;
+}
+
+.margin-emoji {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.margin-label {
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.margin-body {
+  padding: 16px 18px;
+}
+
+.margin-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0;
+  font-size: 14px;
+  color: #555;
+}
+
+.margin-row span {
+  font-weight: 500;
+}
+
+.margin-row strong {
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.margin-row.total {
+  border-top: 2px solid rgba(0, 0, 0, 0.1);
+  padding-top: 12px;
+  margin-top: 8px;
+  font-size: 15px;
+}
+
+.margin-row.total .margin-value {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.margin-indicator-box.good .margin-row.total .margin-value {
+  color: #2e7d32;
+}
+
+.margin-indicator-box.ok .margin-row.total .margin-value {
+  color: #F57C00;
+}
+
+.margin-indicator-box.warning .margin-row.total .margin-value {
+  color: #E65100;
+}
+
+.margin-indicator-box.loss .margin-row.total .margin-value {
+  color: #c62828;
+}
+
+.margin-percent {
+  text-align: center;
+  padding: 14px 0 8px 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  margin-top: 10px;
+}
+
+.percent-value {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.margin-indicator-box.good .percent-value {
+  color: #2e7d32;
+}
+
+.margin-indicator-box.ok .percent-value {
+  color: #F57C00;
+}
+
+.margin-indicator-box.warning .percent-value {
+  color: #E65100;
+}
+
+.margin-indicator-box.loss .percent-value {
+  color: #c62828;
+}
+
+/* Keep other existing styles below */

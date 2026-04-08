@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carsshop</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="assets/img/icon-192.png">
+</head>
+
+<body>
+
+    <div id="splash-screen">
+        <img src="assets/img/logo.png" alt="Logo de la Concesionaria">
+        <h1>Carsshop</h1>
+    </div>
+
+    <div id="app" class="hidden">
+        <div id="login-screen">
+            <h1>Acceso Vendedores</h1>
+            <h2 class="concesionaria-title">Carsshop</h2>
+            <form id="login-form">
+                <input type="email" id="email" placeholder="Email" required autocomplete="email">
+                <input type="password" id="password" placeholder="Contraseña" required autocomplete="current-password">
+                <button type="submit">Ingresar</button>
+            </form>
+        </div>
+
+        <div id="main-app" class="hidden">
+            <header>
+                <h2 class="concesionaria-title">Carsshop</h2>
+                <button id="btn-cotizador-externo" type="button">Cotizador</button>
+                <h3>Vehículos Disponibles</h3>
+                <input type="search" id="search-bar" placeholder="Buscar por marca, modelo...">
+            </header>
+            <main id="vehicle-list"></main>
+        </div>
+
+        <div id="detail-view" class="hidden">
+            <header id="detail-header">
+                <button id="back-button">&larr;</button>
+                <h2 id="detail-vehicle-title"></h2>
+            </header>
+            <main id="detail-content">
+                <div class="tab-nav">
+                    <button class="tab-button active" data-tab="detalles">Detalles</button>
+                    <button class="tab-button" data-tab="anotaciones">Anotaciones</button>
+                    <button class="tab-button" data-tab="cotizador">Cotización</button>
+                </div>
+                <div class="tab-content">
+                    <div id="detalles" class="tab-pane active"></div>
+
+                    <div id="anotaciones" class="tab-pane">
+                        <h4>Agregar Anotación</h4>
+                        <form id="anotaciones-form">
+                            <textarea id="anotacion-texto"
+                                placeholder="Escribe un comentario sobre el interés del cliente, una oferta, etc."
+                                required></textarea>
+                            <button type="submit">Guardar Anotación</button>
+                        </form>
+                        <hr>
+                        <h4>Historial de Anotaciones</h4>
+                        <div id="anotaciones-list"></div>
+                    </div>
+
+                    <div id="cotizador" class="tab-pane">
+                        <h4>Cotizar para cliente</h4>
+                        <form id="cotizador-form" onsubmit="return false;">
+                            <div class="q-grid">
+                                <!-- ARS PRIMERO -->
+                                <div class="q-group">
+                                    <label>Precio (ARS)</label>
+                                    <input id="q_precio_ars" type="number" step="0.01" readonly>
+                                </div>
+                                <div class="q-group">
+                                    <label>Precio (USD)</label>
+                                    <input id="q_precio_usd" type="number" step="0.01" readonly>
+                                </div>
+
+                                <div class="q-group">
+                                    <label>Cliente</label>
+                                    <input id="q_cliente" type="text" placeholder="Nombre y apellido del cliente"
+                                        required>
+                                </div>
+                                <div class="q-group">
+                                    <label>Fecha de inicio del pago</label>
+                                    <input id="q_fecha_inicio" type="date" required>
+                                </div>
+
+                                <!-- ARS PRIMERO -->
+                                <div class="q-group">
+                                    <label>Anticipo (ARS)</label>
+                                    <input id="q_anticipo_ars" type="number" step="0.01" value="0">
+                                </div>
+                                <div class="q-group">
+                                    <label>Anticipo (USD)</label>
+                                    <input id="q_anticipo_usd" type="number" step="0.01">
+                                </div>
+
+                                <!-- ARS PRIMERO -->
+                                <div class="q-group">
+                                    <label>Descuento (ARS)</label>
+                                    <input id="q_descuento_ars" type="number" step="0.01" value="0">
+                                </div>
+                                <div class="q-group">
+                                    <label>Descuento (USD)</label>
+                                    <input id="q_descuento_usd" type="number" step="0.01">
+                                </div>
+
+                                <div class="q-group">
+                                    <label>Cantidad de cuotas</label>
+                                    <input id="q_cuotas" type="number" min="1" step="1" value="12" required>
+                                </div>
+                                <div class="q-group">
+                                    <label>TNA anual (%)</label>
+                                    <input id="q_tna" type="number" step="0.01" placeholder="Ej: 60">
+                                    <small class="q-hint">Se precarga desde configuración si está disponible.</small>
+                                </div>
+                            </div>
+
+                            <!-- RESULTADOS - ARS PRIMERO -->
+                            <div class="q-summary">
+                                <div class="q-item">
+                                    <span>Saldo a financiar</span>
+                                    <strong id="q_saldo_ars">$ 0,00</strong>
+                                    <div class="price-usd" id="q_saldo_usd">U$S 0,00</div>
+                                </div>
+                                <div class="q-item">
+                                    <span>Cuota estimada</span>
+                                    <strong id="q_cuota_ars">$ 0,00</strong>
+                                    <div class="price-usd" id="q_cuota_usd">U$S 0,00</div>
+                                </div>
+                                <div class="q-item">
+                                    <span>Total a pagar</span>
+                                    <strong id="q_total_ars">$ 0,00</strong>
+                                    <div class="price-usd" id="q_total_usd">U$S 0,00</div>
+                                </div>
+                            </div>
+
+                            <div class="q-actions">
+                                <button id="q_generar" type="button">Generar</button>
+                                <button id="q_guardar" type="button">Guardar cotización</button>
+                                <button id="q_compartir" type="button" class="q-secondary">Compartir</button>
+                            </div>
+
+                            <details class="q-schedule">
+                                <summary>Ver cronograma de vencimientos</summary>
+                                <ol id="q_cronograma"></ol>
+                            </details>
+                        </form>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+    </div>
+    <script src="assets/js/app.js"></script>
+</body>
+
+</html>

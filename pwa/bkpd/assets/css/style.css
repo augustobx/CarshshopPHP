@@ -1,0 +1,479 @@
+/* PWA CarShop - Dark Mode Professional */
+
+:root {
+    --color-background: #1a1a1a;
+    --color-surface: #2c2c2e;
+    --color-primary-accent: #00aaff;
+    --color-primary-accent-hover: #0088cc;
+    --color-text-primary: #e0e0e0;
+    --color-text-secondary: #8e8e93;
+    --color-border: #3a3a3c;
+    --border-radius: 12px;
+    --shadow-light: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+    -webkit-font-smoothing: antialiased;
+}
+
+#app {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ========== SPLASH SCREEN ========== */
+#splash-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: black;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    opacity: 1;
+    transition: opacity 0.5s ease-out;
+}
+
+#splash-screen.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+#splash-screen img {
+    max-width: 120px;
+    margin-bottom: 20px;
+    animation: pulse 2.5s infinite ease-in-out;
+}
+
+#splash-screen h1 {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+/* ========== LOGIN ========== */
+#login-screen {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+#login-screen h1 {
+    font-size: 1.8rem;
+}
+
+.concesionaria-title {
+    font-size: 1.1rem;
+    color: var(--color-text-secondary);
+    margin-bottom: 30px;
+}
+
+#login-form {
+    width: 100%;
+    max-width: 340px;
+}
+
+#login-form input {
+    width: 100%;
+    padding: 16px;
+    margin-bottom: 15px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    background-color: var(--color-surface);
+    color: var(--color-text-primary);
+}
+
+#login-form button {
+    width: 100%;
+    padding: 16px;
+    background-color: var(--color-primary-accent);
+    color: white;
+    border: none;
+    border-radius: var(--border-radius);
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+#login-form button:hover {
+    background-color: var(--color-primary-accent-hover);
+}
+
+/* ========== MAIN APP ========== */
+#main-app header {
+    padding: 15px;
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+#main-app header h3 {
+    margin-top: 0;
+    font-size: 1.5rem;
+}
+
+#search-bar {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+}
+
+#vehicle-list {
+    padding: 15px;
+    display: grid;
+    gap: 15px;
+}
+
+/* ========== VEHICLE CARDS ========== */
+.vehicle-card {
+    background-color: var(--color-surface);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-light);
+    padding: 20px;
+    cursor: pointer;
+    border: 1px solid var(--color-border);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.vehicle-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--color-primary-accent);
+}
+
+.vehicle-card h3 {
+    margin: 0 0 5px 0;
+    font-size: 1.1rem;
+}
+
+.vehicle-card p.km {
+    margin: 0 0 12px 0;
+    color: var(--color-text-secondary);
+    font-size: 0.95rem;
+}
+
+/* PRECIOS - ARS PRINCIPAL */
+.price-ars-main {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-primary-accent);
+    margin-top: 8px;
+    letter-spacing: -0.5px;
+}
+
+/* PRECIOS - USD SECUNDARIO */
+.price-usd-secondary {
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: var(--color-text-secondary);
+    margin-top: 4px;
+}
+
+/* ========== DETAIL VIEW ========== */
+#detail-view {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--color-background);
+    transform: translateX(100%);
+    transition: transform 0.3s ease-in-out;
+    overflow-y: auto;
+    z-index: 500;
+    display: block;
+}
+
+#detail-view.visible {
+    transform: translateX(0);
+}
+
+#detail-header {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    position: sticky;
+    top: 0;
+    z-index: 501;
+}
+
+#back-button {
+    font-size: 1.8rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    margin-right: 15px;
+    color: var(--color-text-primary);
+}
+
+#detail-header h2 {
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+#detail-content {
+    padding: 20px;
+}
+
+.detail-item {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--color-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.detail-item:last-child {
+    border-bottom: none;
+}
+
+.detail-item strong {
+    color: var(--color-text-secondary);
+    font-weight: 400;
+}
+
+.detail-item span {
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.detail-item span.price-ars-main {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--color-primary-accent);
+}
+
+.detail-item span.price-usd-secondary {
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: var(--color-text-secondary);
+}
+
+/* ========== TABS ========== */
+.tab-nav {
+    display: flex;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.tab-button {
+    flex-grow: 1;
+    padding: 15px;
+    background: none;
+    border: none;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    border-bottom: 3px solid transparent;
+    cursor: pointer;
+}
+
+.tab-button.active {
+    color: var(--color-primary-accent);
+    border-bottom-color: var(--color-primary-accent);
+}
+
+.tab-content {
+    padding-top: 20px;
+}
+
+.tab-pane {
+    display: none;
+}
+
+.tab-pane.active {
+    display: block;
+}
+
+/* ========== ANNOTATIONS ========== */
+#anotaciones-form textarea {
+    width: 100%;
+    min-height: 100px;
+    padding: 10px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    margin-bottom: 10px;
+    background-color: var(--color-surface);
+    color: var(--color-text-primary);
+}
+
+#anotaciones-form button {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--color-primary-accent);
+    color: white;
+    border: none;
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#anotaciones-list {
+    margin-top: 20px;
+}
+
+.anotacion-item {
+    background-color: var(--color-surface);
+    padding: 15px;
+    border-radius: var(--border-radius);
+    margin-bottom: 10px;
+    border-left: 3px solid var(--color-primary-accent);
+}
+
+.anotacion-item p {
+    margin: 0 0 8px 0;
+}
+
+.anotacion-item small {
+    color: var(--color-text-secondary);
+    font-style: italic;
+}
+
+/* ========== QUOTE CALCULATOR ========== */
+.q-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 12px 0 10px;
+}
+
+.q-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.q-group label {
+    color: var(--color-text-secondary);
+    font-size: 0.95rem;
+}
+
+.q-group input {
+    background: var(--color-surface);
+    color: var(--color-text-primary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    padding: 10px 12px;
+    font-size: 1rem;
+}
+
+.q-hint {
+    color: var(--color-text-secondary);
+    font-size: 0.8rem;
+}
+
+.q-summary {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin: 8px 0 12px;
+}
+
+.q-item {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.q-item span {
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+}
+
+.q-item strong {
+    font-size: 1.05rem;
+    color: var(--color-primary-accent);
+}
+
+.q-actions {
+    display: flex;
+    gap: 10px;
+    margin: 12px 0;
+}
+
+.q-actions button {
+    background: var(--color-primary-accent);
+    color: #fff;
+    border: 0;
+    border-radius: var(--border-radius);
+    padding: 10px 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.q-actions .q-secondary {
+    background: transparent;
+    color: var(--color-text-primary);
+    border: 1px solid var(--color-border);
+}
+
+.q-schedule {
+    margin-top: 10px;
+}
+
+.q-schedule summary {
+    cursor: pointer;
+    color: var(--color-text-secondary);
+}
+
+.q-schedule ol {
+    margin-top: 8px;
+    padding-left: 18px;
+}
+
+@media (max-width: 640px) {
+    .q-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .q-summary {
+        grid-template-columns: 1fr;
+    }
+}

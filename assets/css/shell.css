@@ -1,0 +1,163 @@
+/* === Capa visual “CRM Pro” para header + sidebar ===
+   Usa tus tokens existentes (var(--surface), --surface-2, --text, --primary, --border)
+   para respetar el tema general (claro/oscuro) del sitio.
+*/
+
+/* Layout base */
+.main-wrapper{
+  display:grid;
+  grid-template-columns: 260px 1fr;
+  gap:0;
+  min-height: calc(100vh - 64px); /* header 64px */
+}
+
+/* ===== HEADER ===== */
+.app-header{
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: 64px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding: 0 16px;
+  background: var(--surface);
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: saturate(140%) blur(6px);
+}
+
+.app-header .header-left,
+.app-header .header-center,
+.app-header .header-right{
+  display:flex; align-items:center; gap:12px;
+}
+
+.btn-icon{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:36px; height:36px; border-radius:10px;
+  border:1px solid var(--border); background:var(--surface-2);
+  color: var(--text); cursor:pointer;
+}
+.btn-icon:hover{ border-color: var(--primary); }
+
+.header-burger{ width:40px; height:40px; }
+
+.brand{
+  display:flex; align-items:center; gap:10px; text-decoration:none; color:inherit;
+}
+.brand-icon{
+  width:36px; height:36px; display:inline-flex; align-items:center; justify-content:center;
+  border-radius:10px; background: var(--primary); color:#fff;
+  box-shadow: 0 8px 20px rgba(0,0,0,.15);
+}
+.brand-text{ display:flex; flex-direction:column; line-height:1.1 }
+.brand-text small{ color: var(--muted); font-size:11px; }
+
+.global-search{
+  position:relative; width: min(680px, 48vw);
+  display:flex; align-items:center; gap:8px;
+  border:1px solid var(--border); background: var(--surface-2);
+  padding: 8px 12px; border-radius:12px;
+}
+.global-search i{ opacity:.7 }
+.global-search input{
+  width:100%; border:none; outline:none; background:transparent; color:var(--text);
+}
+
+.header-right .dollar-chip{
+  display:inline-flex; align-items:center; gap:6px;
+  height:36px; padding:0 10px; border:1px dashed var(--border); border-radius:10px;
+  background: var(--surface-2); color: var(--text); font-weight:600;
+}
+.badge-dot{
+  position:absolute; margin-top:-6px; margin-left:-10px; width:8px; height:8px; border-radius:999px;
+  background: #ef4444; box-shadow:0 0 0 3px var(--surface);
+}
+
+/* Usuario */
+.user-menu { position:relative; }
+.user-trigger{
+  display:flex; align-items:center; gap:8px; height:36px; padding:0 10px;
+  border:1px solid var(--border); background: var(--surface-2);
+  color: var(--text); border-radius:12px; cursor:pointer;
+}
+.user-meta{ display:flex; flex-direction:column; line-height:1.1 }
+.user-meta small{ color: var(--muted); font-size:11px; }
+.avatar{
+  width:26px; height:26px; border-radius:7px; background: linear-gradient(180deg, var(--primary), var(--primary-700));
+  color:#fff; display:inline-flex; align-items:center; justify-content:center; font-weight:700;
+}
+.user-dropdown{
+  position:absolute; right:0; top:44px; min-width: 220px;
+  background: var(--surface); border:1px solid var(--border); border-radius:12px; overflow:hidden;
+  box-shadow: 0 20px 40px rgba(0,0,0,.25);
+}
+.user-dropdown a{
+  display:flex; align-items:center; gap:10px; padding:10px 14px; color: var(--text); text-decoration:none;
+  border-bottom:1px solid var(--border);
+}
+.user-dropdown a:last-child{ border-bottom:none; }
+.user-dropdown a:hover{ background: var(--surface-2); }
+
+/* ===== SIDEBAR ===== */
+.sidebar{
+  position: sticky; top: 64px;
+  height: calc(100vh - 64px);
+  background: var(--surface); border-right: 1px solid var(--border);
+}
+.sidebar-inner{ height:100%; display:flex; flex-direction:column; }
+
+.sidebar-nav{ padding: 14px 10px; overflow:auto; }
+.nav-section{ margin-bottom:14px; }
+.nav-title{
+  font-size:11px; letter-spacing:.08em; text-transform:uppercase;
+  color: var(--muted); margin: 6px 10px 8px;
+}
+.nav-item{
+  display:flex; align-items:center; gap:10px;
+  padding:10px 12px; border-radius:10px; color: var(--text); text-decoration:none;
+  border:1px solid transparent;
+}
+.nav-item i{ width:18px; text-align:center; opacity:.9 }
+.nav-item:hover{
+  background: var(--surface-2); border-color: var(--border);
+}
+.nav-item.is-active{
+  background: linear-gradient(180deg, rgba(79,140,255,.14), rgba(79,140,255,.06));
+  border-color: rgba(79,140,255,.35);
+  box-shadow: inset 0 0 0 1px rgba(79,140,255,.2);
+}
+.nav-item .nav-pill{
+  margin-left:auto; font-size:11px; padding:2px 8px; border-radius:999px;
+  background: var(--surface-2); border:1px solid var(--border); color: var(--muted);
+}
+
+.sidebar-footer{
+  margin-top:auto; padding: 10px;
+  border-top: 1px solid var(--border);
+}
+.sidebar-footer .logout{
+  color: #ef4444; border-color: rgba(239,68,68,.25);
+}
+.sidebar-footer .logout:hover{
+  background: rgba(239,68,68,.08);
+  border-color: rgba(239,68,68,.4);
+}
+
+/* === Modo colapsado === */
+body.is-sidebar-collapsed .main-wrapper{
+  grid-template-columns: 76px 1fr;
+}
+body.is-sidebar-collapsed .sidebar .nav-title{ display:none; }
+body.is-sidebar-collapsed .sidebar .nav-item span{ display:none; }
+body.is-sidebar-collapsed .sidebar .nav-item i{ margin-right:0; width:auto; }
+body.is-sidebar-collapsed .sidebar .nav-item{ justify-content:center; }
+body.is-sidebar-collapsed .user-meta{ display:none; }
+
+/* Content padding coherente */
+.content{ padding: 18px; }
+@media (max-width: 1024px){
+  .main-wrapper{ grid-template-columns: 76px 1fr; }
+}
